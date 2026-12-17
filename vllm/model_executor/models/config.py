@@ -1568,6 +1568,33 @@ class Nemotron3_5TranscribeForConditionalGenerationConfig(VerifyAndUpdateConfig)
         )
 
 
+class NandiEncoderModelConfig(VerifyAndUpdateConfig):
+    _MATRYOSHKA_DIMS_BY_HIDDEN: dict[int, list[int]] = {
+        768: [128, 256, 512, 768],
+        1024: [128, 256, 512, 768, 1024],
+    }
+
+    @classmethod
+    def verify_and_update_model_config(cls, model_config: "ModelConfig") -> None:
+        from vllm.transformers_utils.config import get_pooling_config
+
+        hf_config = model_config.hf_config
+        if hasattr(hf_config, "matryoshka_dimensions") or hasattr(
+            hf_config, "is_matryoshka"
+        ):
+            return
+        if get_pooling_config(model_config.model, model_config.revision) is None:
+            return
+        dims = cls._MATRYOSHKA_DIMS_BY_HIDDEN.get(hf_config.hidden_size)
+        if dims is not None:
+            hf_config.matryoshka_dimensions = dims
+            logger.info(
+                "Inferred EmbeddingNandi Matryoshka dimensions %s; override via "
+                "hf_overrides={'is_matryoshka': False} for non-MRL fine-tunes.",
+                dims,
+            )
+
+
 class NomicBertModelConfig(VerifyAndUpdateConfig):
     @staticmethod
     def verify_and_update_model_config(model_config: "ModelConfig") -> None:
@@ -2253,6 +2280,7 @@ MODELS_CONFIG_MAP: dict[str, type[VerifyAndUpdateConfig]] = {
     "MistralLarge4ForCausalLM": MistralLarge4ForCausalLM,
     "MuseGlimmerForCausalLM": MuseGlimmerAttentionConfig,
     "MuseGlimmerForConditionalGeneration": MuseGlimmerAttentionConfig,
+    "NandiEncoderModel": NandiEncoderModelConfig,
     "Nemotron4ForConditionalGeneration": NemotronShortcutConfig,
     "NemotronForDecision": NemotronDecisionConfig,
     "NemotronHForCausalLM": NemotronHForCausalLMConfig,
