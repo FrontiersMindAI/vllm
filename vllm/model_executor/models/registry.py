@@ -231,6 +231,8 @@ _EMBEDDING_MODELS = {
     "Lfm2BidirectionalModel": ("lfm2", "Lfm2BidirectionalModel"),
     "LlamaBidirectionalModel": ("llama", "LlamaBidirectionalModel"),
     "ModernBertModel": ("modernbert", "ModernBertModel"),
+    "NandiEncoderModel": ("nandi_encoder", "NandiEncoderEmbeddingModel"),
+    "NandiForMaskedLM": ("nandi_encoder", "NandiEncoderEmbeddingModel"),
     "NomicBertModel": ("bert_with_rope", "NomicBertModel"),
     "RobertaForMaskedLM": ("roberta", "RobertaEmbeddingModel"),
     "RobertaModel": ("roberta", "RobertaEmbeddingModel"),
@@ -295,6 +297,10 @@ _TOKEN_CLASSIFICATION_MODELS = {
         "modernbert",
         "ModernBertForTokenClassification",
     ),
+    "NandiForTokenClassification": (
+        "nandi_encoder",
+        "NandiForTokenClassification",
+    ),
     "OpenAIPrivacyFilterForTokenClassification": (
         "openai_privacy_filter",
         "OpenAIPrivacyFilterForTokenClassification",
@@ -325,6 +331,10 @@ _SEQUENCE_CLASSIFICATION_MODELS = {
     "ModernBertForSequenceClassification": (
         "modernbert",
         "ModernBertForSequenceClassification",
+    ),
+    "NandiForSequenceClassification": (
+        "nandi_encoder",
+        "NandiForSequenceClassification",
     ),
     "RobertaForSequenceClassification": ("roberta", "RobertaForSequenceClassification"),
     "XLMRobertaForSequenceClassification": (

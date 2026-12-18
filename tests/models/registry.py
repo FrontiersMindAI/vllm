@@ -651,6 +651,16 @@ _EMBEDDING_EXAMPLE_MODELS = {
     ),
     "MistralModel": _HfExamplesInfo("vllm/e5-mistral-7b-instruct"),
     "ModernBertModel": _HfExamplesInfo("Alibaba-NLP/gte-modernbert-base"),
+    "NandiEncoderModel": _HfExamplesInfo(
+        "FrontiersMind/EmbeddingNandi-450M",
+        trust_remote_code=True,
+        extras={"150m": "FrontiersMind/EmbeddingNandi-150M"},
+    ),
+    "NandiForMaskedLM": _HfExamplesInfo(
+        "FrontiersMind/NandiBERT-450M",
+        trust_remote_code=True,
+        extras={"150m": "FrontiersMind/NandiBERT-150M"},
+    ),
     "NomicBertModel": _HfExamplesInfo(
         "nomic-ai/nomic-embed-text-v2-moe", trust_remote_code=True
     ),
@@ -746,6 +756,11 @@ _TOKEN_CLASSIFICATION_EXAMPLE_MODELS = {
     "ModernBertForTokenClassification": _HfExamplesInfo(
         "vllm/electrical-ner-ModernBERT-base"
     ),
+    "NandiForTokenClassification": _HfExamplesInfo(
+        "FrontiersMind/NandiBERT-450M",
+        is_available_online=False,
+        trust_remote_code=True,
+    ),
     "OpenAIPrivacyFilterForTokenClassification": _HfExamplesInfo(
         "openai/privacy-filter",
     ),
@@ -790,6 +805,11 @@ _SEQUENCE_CLASSIFICATION_EXAMPLE_MODELS = {
     ),
     "ModernBertForSequenceClassification": _HfExamplesInfo(
         "Alibaba-NLP/gte-reranker-modernbert-base"
+    ),
+    "NandiForSequenceClassification": _HfExamplesInfo(
+        "FrontiersMind/NandiBERT-450M",
+        is_available_online=False,
+        trust_remote_code=True,
     ),
     "RobertaForSequenceClassification": _HfExamplesInfo(
         "cross-encoder/quora-roberta-base"
